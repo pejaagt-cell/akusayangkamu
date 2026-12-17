@@ -1,0 +1,543 @@
+
+/* ==========================================
+   1. FONT DAN VARIABEL
+========================================== */
+
+:root {
+    --cream: #faf6f0;
+    --white: #fffdfb;
+    --pink: #d9a9a6;
+    --rose: #bd8986;
+    --dark: #51413e;
+    --muted: #a5948e;
+    --border: #eadbd5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   2. BACKGROUND
+========================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+}
+
+.glow-one {
+    background: #e8c9c0;
+    top: -150px;
+    left: -150px;
+}
+
+.glow-two {
+    background: #eadbd5;
+    bottom: -180px;
+    right: -150px;
+}
+
+/* ==========================================
+   3. CONTAINER
+========================================== */
+
+.container {
+    width: min(100% - 36px, 760px);
+    margin: auto;
+    padding: 60px 0;
+}
+
+/* ==========================================
+   4. TYPOGRAPHY
+========================================== */
+
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 62px);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(28px, 5vw, 40px);
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.eyebrow {
+    color: var(--rose);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.small-note {
+    color: #b9a8a1;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 25px;
+}
+
+/* ==========================================
+   5. OPENING
+========================================== */
+
+.opening {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: appear 1.2s ease;
+}
+
+.opening h1 {
+    margin-bottom: 22px;
+}
+
+.opening .subtitle {
+    max-width: 450px;
+    margin-bottom: 32px;
+}
+
+.flower {
+    color: var(--rose);
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+#openLetter,
+#toQuestion,
+#startLove,
+#toEnding {
+    background: var(--rose);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: 0.3s ease;
+    box-shadow: 0 7px 20px #bd898633;
+}
+
+#openLetter:hover,
+#toQuestion:hover,
+#startLove:hover,
+#toEnding:hover {
+    background: #a97673;
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   6. LETTER
+========================================== */
+
+.letter {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 15px 50px #6d51400d;
+    overflow: hidden;
+    animation: letterIn 0.8s ease;
+}
+
+.letter-top,
+.letter-bottom {
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--rose);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.letter-content {
+    padding: 15px clamp(25px, 7vw, 65px) 35px;
+}
+
+.date {
+    font-size: 12px;
+    color: var(--rose);
+    margin-bottom: 28px;
+}
+
+.letter-content h2 {
+    margin-bottom: 30px;
+}
+
+.message p {
+    color: #756661;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.signature {
+    margin-top: 40px;
+}
+
+.signature p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.signature h3 {
+    color: var(--rose);
+    font-size: 24px;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.letter-bottom {
+    border-top: 1px solid var(--border);
+}
+
+.continue-area {
+    text-align: center;
+    padding: 25px 20px 40px;
+}
+
+.continue-area p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* ==========================================
+   7. QUESTION PAGE
+========================================== */
+
+.question-page {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.question-page h1 {
+    margin-bottom: 20px;
+}
+
+.question-page > .subtitle {
+    max-width: 470px;
+    margin-bottom: 45px;
+}
+
+.question-box {
+    background: var(--white);
+    padding: 35px 30px;
+    width: min(100%, 500px);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 10px 35px #6d51400d;
+}
+
+.question-box h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.question-box p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.answer-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    min-height: 80px;
+}
+
+.answer-no,
+.answer-yes {
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.answer-no {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.answer-yes {
+    background: var(--rose);
+    color: white;
+    box-shadow: 0 7px 20px #bd898633;
+}
+
+/* ==========================================
+   8. LOVE PAGE
+========================================== */
+
+.love-page {
+    min-height: 85vh;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.love-page h1 {
+    margin-bottom: 15px;
+}
+
+.love-page .subtitle {
+    margin-bottom: 30px;
+}
+
+.love-counter {
+    color: var(--rose);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.love-counter small {
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+/* ==========================================
+   9. LOVE DISPLAY - POLA REISYA
+========================================== */
+
+.love-display {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+
+    background: #fffaf7;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px #6d514010;
+    margin-bottom: 25px;
+}
+
+.love-line {
+    position: absolute;
+    white-space: nowrap;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1;
+
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: center;
+
+    animation: loveAppear 0.8s ease forwards;
+}
+
+.love-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+}
+
+@keyframes loveAppear {
+    from {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--rotation))
+            scale(0.3);
+    }
+
+    to {
+        opacity: 0.9;
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--rotation))
+            scale(1);
+    }
+}
+
+#loveCaption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 16px;
+    margin: 22px 0;
+}
+
+/* ==========================================
+   10. ENDING PAGE
+========================================== */
+
+.ending-page {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: appear 1.2s ease;
+}
+
+.ending-page h1 {
+    margin-bottom: 25px;
+}
+
+.ending-page .subtitle {
+    max-width: 470px;
+}
+
+.ending-signature {
+    color: var(--rose);
+    font-style: italic;
+    margin-top: 35px;
+}
+
+/* ==========================================
+   11. FOOTER
+========================================== */
+
+footer {
+    text-align: center;
+    padding: 25px 0;
+}
+
+footer p {
+    color: #b9a8a1;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   12. ANIMATIONS
+========================================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes letterIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   13. RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 28px);
+        padding: 35px 0;
+    }
+
+    .letter-top,
+    .letter-bottom {
+        padding: 18px 22px;
+    }
+
+    .letter-content {
+        padding: 15px 23px 30px;
+    }
+
+    .message p {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .question-box {
+        padding: 28px 18px;
+    }
+
+    .love-display {
+        height: 300px;
+    }
+
+    .answer-buttons {
+        gap: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
